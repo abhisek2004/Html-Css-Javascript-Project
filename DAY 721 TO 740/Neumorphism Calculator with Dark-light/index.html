@@ -1,79 +1,160 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <title> - Neumorphism Calculator with Dark &amp; Light Mode</title>
-        <link rel="stylesheet" href="./style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    </head>
+    <meta name="theme-color" content="#171c2c">
 
-    <body>
-        <!-- partial:index.partial.html -->
-        <div class="main">
-            <div class="heading">
-                <span><i class="fas fa-bars"></i></span>
-                <span>Calculator</span>
-                <span>
-                    <label>
-                        <input type="checkbox" name="theme">
-                        <span class="btn"></span>
-                        <i class="fas fa-moon"></i>
-                    </label>
-                </span>
+    <title>Developer AP | Modern Calculator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <!-- Main Calculator -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="heading">
+
+            <span class="developer-brand">
+                <i class="fas fa-code"></i>
+                <strong>DEVELOPER AP</strong>
+            </span>
+
+            <span class="calculator-title">
+                Calculator
+            </span>
+
+            <span class="theme-toggle">
+                <label>
+                    <input type="checkbox" name="theme">
+                    <span class="btn"></span>
+                    <i class="fas fa-moon"></i>
+                </label>
+            </span>
+
+        </header>
+
+
+        <!-- Calculator Display -->
+
+        <section id="result">
+
+            <div class="history">
+                <p id="history-value"></p>
             </div>
-            <div id="result">
-                <div class="history">
-                    <p id="history-value"></p>
-                </div>
-                <div class="output">
-                    <p id="output-value"></p>
-                </div>
+
+            <div class="output">
+                <p id="output-value"></p>
             </div>
-            <div id="keyboard">
-                <div class="group">
-                    <div class="top-section">
-                        <button class="operator" id="clear">C</button>
-                        <button class="operator" id="backspace">
-                            <i class="fas fa-backspace"></i>
-                        </button>
-                        <button class="operator" id="%">%</button>
+
+        </section>
+
+
+        <!-- Calculator Keyboard -->
+
+        <section id="keyboard">
+
+            <div class="group">
+
+                <!-- Top Buttons -->
+
+                <div class="top-section">
+
+                    <button class="operator" id="clear">C</button>
+
+                    <button class="operator" id="backspace">
+                        <i class="fas fa-backspace"></i>
+                    </button>
+
+                    <button class="operator" id="%">%</button>
+
+                </div>
+
+
+                <!-- Number Buttons -->
+
+                <div class="middle-section">
+
+                    <div>
+                        <button class="number" id="7">7</button>
+                        <button class="number" id="8">8</button>
+                        <button class="number" id="9">9</button>
                     </div>
-                    <div class="middle-section">
-                        <div>
-                            <button class="number" id="7">7</button>
-                            <button class="number" id="8">8</button>
-                            <button class="number" id="9">9</button>
-                        </div>
-                        <div>
-                            <button class="number" id="4">4</button>
-                            <button class="number" id="5">5</button>
-                            <button class="number" id="6">6</button>
-                        </div>
-                        <div>
-                            <button class="number" id="1">1</button>
-                            <button class="number" id="2">2</button>
-                            <button class="number" id="3">3</button>
-                        </div>
-                        <div>
-                            <button class="number" id="00">00</button></td>
-                            <button class="number" id="0">0</button></td>
-                        </div>
-                    </div>
-                </div>
-                <div class="side-section">
-                    <button class="operator" id="/">/</button>
-                    <button class="operator" id="*">&times</button>
-                    <button class="operator" id="-">-</button>
-                    <button class="operator" id="+">+</button>
-                    <button class="operator equal" id="=">=</button></td>
-                </div>
-            </div>
-        </div>
-        <!-- partial -->
-        <script src='https://kit.fontawesome.com/1c2c2462bf.js'></script>
-        <script src="./script.js"></script>
 
-    </body>
+                    <div>
+                        <button class="number" id="4">4</button>
+                        <button class="number" id="5">5</button>
+                        <button class="number" id="6">6</button>
+                    </div>
+
+                    <div>
+                        <button class="number" id="1">1</button>
+                        <button class="number" id="2">2</button>
+                        <button class="number" id="3">3</button>
+                    </div>
+
+                    <div>
+                        <button class="number" id="00">00</button>
+                        <button class="number" id="0">0</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Operator Buttons -->
+
+            <div class="side-section">
+
+                <button class="operator" id="/">/</button>
+
+                <button class="operator" id="*">&times;</button>
+
+                <button class="operator" id="-">-</button>
+
+                <button class="operator" id="+">+</button>
+
+                <button class="operator equal" id="=">=</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer class="footer">
+            <p>
+                Crafted with <span>♥</span> by
+                <strong>Developer AP</strong>
+            </p>
+            <small>SMART · SIMPLE · INNOVATIVE</small>
+        </footer>
+
+    </main>
+
+
+    <!-- Font Awesome -->
+
+    <script src="https://kit.fontawesome.com/1c2c2462bf.js"></script>
+
+    <!-- Calculator JavaScript -->
+
+    <script src="./script.js"></script>
+
+</body>
 
 </html>
