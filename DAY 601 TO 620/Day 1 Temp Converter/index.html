@@ -1,64 +1,143 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
-  <head>
+<head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+
+    <title>Developer AP | Temperature Converter</title>
+
+    <link rel="shortcut icon" href="temperature.png" type="image/png" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="shortcut icon" href="temperature.png" type="image/x-png">
-    <title>Temprature calculator</title>
-  </head>
 
-  <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 
-    <h2 class="title">🌡️ Temperature Converter</h2>
+<body>
 
-    <div class="container">
-      <div class="temp-calculator">
-        <form class="temp-value" id="myForm">
-          <p>Enter the Value:</p>
-          <input type="text" placeholder="0" id="input-value" name="value" />
-        </form>
+    <main class="app">
 
-        <div id="degree">
-          <span>
-            <p>From</p>
-            <select name="input" id="input">
-              <option value="celsius">Celsius(°C)</option>
-              <option value="fahrenhiet">Fahrenhiet(°F)</option>
-              <option value="kelvin">Kelvin(°K)</option>
-            </select>
-          </span>
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <span>DEVELOPER <strong>AP</strong></span>
+            </div>
 
-          <span>
-            <p>To</p>
-            <select name="output" id="output">
-              <option value="celsius">Celsius(°C)</option>
-              <option value="fahrenhiet">Fahrenhiet(°F)</option>
-              <option value="kelvin">Kelvin(°K)</option>
-            </select>
-          </span>
-        </div>
+            <span class="header-tag">UTILITY TOOL</span>
+        </header>
 
-        <div class="btn">
-          <input type="reset" onclick="resetForm()" value="CLEAR" />
-          <input type="button" onclick="convertTemprature()" id="convert" value="CONVERT" />
-        </div>
+        <section class="hero">
+            <div class="hero-icon">
+                <i class="fa-solid fa-temperature-half"></i>
+            </div>
 
-        <div class="temp-value" id="formresult">
-          <p id="ans">Answer:</p>
-          <input type="text" name="value2" id="result" value="" />
-        </div>
+            <p class="eyebrow">SMART TEMPERATURE TOOL</p>
+            <h1>Temperature <span>Converter</span></h1>
+            <p class="subtitle">
+                Convert temperatures instantly with a simple and modern experience.
+            </p>
+        </section>
 
-      </div>
-    </div>
-    <footer>
-      <a href="https://github.com/abhisek2004">@ Created and Design By Abhisek Panda</a>
-    </footer>
+        <section class="converter-card">
+
+            <form class="temp-value" id="myForm">
+                <label for="input-value">Enter temperature</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-thermometer-half"></i>
+                    <input
+                        type="number"
+                        step="any"
+                        placeholder="Enter a value"
+                        id="input-value"
+                        name="value"
+                    />
+                </div>
+            </form>
+
+            <div class="conversion-row">
+
+                <div class="select-group">
+                    <label for="input">From</label>
+                    <select name="input" id="input">
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+
+                <button type="button" class="swap-btn" id="swap" aria-label="Swap units">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+
+                <div class="select-group">
+                    <label for="output">To</label>
+                    <select name="output" id="output">
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="celsius">Celsius (°C)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="clear-btn" onclick="resetForm()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Clear
+                </button>
+
+                <button type="button" class="convert-btn" id="convert" onclick="convertTemprature()">
+                    Convert Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="result-box">
+                <div class="result-heading">
+                    <span>CONVERSION RESULT</span>
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <p id="ans">Your result will appear here</p>
+                <div class="result-value">
+                    <input type="text" id="result" value="" placeholder="0.00" readonly />
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Designed & Developed with <span>♥</span> by
+                <a href="https://github.com/abhisek2004" target="_blank" rel="noopener noreferrer">Developer AP</a>
+            </p>
+            <small>© 2026 Developer AP. All rights reserved.</small>
+        </footer>
+
+    </main>
 
     <script src="app.js"></script>
-  </body>
 
-  
+    <script>
+        document.getElementById("swap").addEventListener("click", function () {
+            const from = document.getElementById("input");
+            const to = document.getElementById("output");
+
+            const temp = from.value;
+            from.value = to.value;
+            to.value = temp;
+
+            if (document.getElementById("input-value").value.trim() !== "") {
+                convertTemprature();
+            }
+        });
+    </script>
+
+</body>
 </html>
