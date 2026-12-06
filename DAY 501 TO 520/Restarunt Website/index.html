@@ -1,269 +1,482 @@
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Restraunt</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-        integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11110f">
+
+    <title>AP Bistro | Developer AP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <nav class="navbar">
-        <div class="navbar-container container">
-            <input type="checkbox" name="" id="">
-            <div class="hamburger-lines">
-                <span class="line line1"></span>
-                <span class="line line2"></span>
-                <span class="line line3"></span>
-            </div>
-            <ul class="menu-items">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#food">Category</a></li>
-                <li><a href="#food-menu">Menu</a></li>
-                <li><a href="#testimonials">Testimonial</a></li>
-                <li><a href="#contact">Contact</a></li>
+
+    <!-- Navigation -->
+    <header class="header" id="home">
+        <nav class="navbar container">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">AP</span>
+                <span>AP <strong>BISTRO</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#food">Categories</a></li>
+                <li><a href="#food-menu">Our Menu</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact" class="nav-contact">Contact Us</a></li>
             </ul>
-            <h1 class="logo">RS</h1>
-        </div>
-    </nav>
-    <section class="showcase-area" id="showcase">
-        <div class="showcase-container">
-            <h1 class="main-title" id="home">Eat Right Food</h1>
-            <p>Eat Healty, it is good for our health.</p>
-            <a href="#food-menu" class="btn btn-primary">Menu</a>
-        </div>
-    </section>
 
-    <section id="about">
-        <div class="about-wrapper container">
-            <div class="about-text">
-                <p class="small">About Us</p>
-                <h2>We've beem making healthy food last for 10 years</h2>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="section-tag">
+                    <span></span> WELCOME TO AP BISTRO
+                </span>
+
+                <h1>Good Food.<br><span>Great Moments.</span></h1>
+
                 <p>
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse ab
-                    eos omnis, nobis dignissimos perferendis et officia architecto,
-                    fugiat possimus eaque qui ullam excepturi suscipit aliquid optio,
-                    maiores praesentium soluta alias asperiores saepe commodi
-                    consequatur? Perferendis est placeat facere aspernatur!
-                </p>
-            </div>
-            <div class="about-img">
-                <img src="https://i.postimg.cc/mgpwzmx9/about-photo.jpg" alt="food" />
-            </div>
-        </div>
-    </section>
-    <section id="food">
-        <h2>Types of food</h2>
-        <div class="food-container container">
-            <div class="food-type fruite">
-                <div class="img-container">
-                    <img src="https://i.postimg.cc/yxThVPXk/food1.jpg" alt="error" />
-                    <div class="img-content">
-                        <h3>fruite</h3>
-                        <a href="https://en.wikipedia.org/wiki/Fruit" class="btn btn-primary" target="blank">learn
-                            more</a>
-                    </div>
-                </div>
-            </div>
-            <div class="food-type vegetable">
-                <div class="img-container">
-                    <img src="https://i.postimg.cc/Nffm6Rkk/food2.jpg" alt="error" />
-                    <div class="img-content">
-                        <h3>vegetable</h3>
-                        <a href="https://en.wikipedia.org/wiki/Vegetable" class="btn btn-primary" target="blank">learn
-                            more</a>
-                    </div>
-                </div>
-            </div>
-            <div class="food-type grin">
-                <div class="img-container">
-                    <img src="https://i.postimg.cc/76ZwsPsd/food3.jpg" alt="error" />
-                    <div class="img-content">
-                        <h3>grin</h3>
-                        <a href="https://en.wikipedia.org/wiki/Grain" class="btn btn-primary" target="blank">learn
-                            more</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="food-menu">
-        <h2 class="food-menu-heading">Aaj Kya Khana Bana Hai?</h2>
-        <div class="food-menu-container container">
-            <div class="food-menu-item">
-                <div class="food-img">
-                    <img src="https://i.postimg.cc/wTLMsvSQ/food-menu1.jpg" alt="" />
-                </div>
-                <div class="food-description">
-                    <h2 class="food-titile">Food Menu Item 1</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non,
-                        quae.
-                    </p>
-                    <p class="food-price">Price: &#8377; 250</p>
-                </div>
-            </div>
-
-            <div class="food-menu-item">
-                <div class="food-img">
-                    <img src="https://i.postimg.cc/sgzXPzzd/food-menu2.jpg" alt="error" />
-                </div>
-                <div class="food-description">
-                    <h2 class="food-titile">Food Menu Item 2</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non,
-                        quae.
-                    </p>
-                    <p class="food-price">Price: &#8377; 250</p>
-                </div>
-            </div>
-            <div class="food-menu-item">
-                <div class="food-img">
-                    <img src="https://i.postimg.cc/8zbCtYkF/food-menu3.jpg" alt="" />
-                </div>
-                <div class="food-description">
-                    <h2 class="food-titile">Food Menu Item 3</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non,
-                        quae.
-                    </p>
-                    <p class="food-price">Price: &#8377; 250</p>
-                </div>
-            </div>
-            <div class="food-menu-item">
-                <div class="food-img">
-                    <img src="https://i.postimg.cc/Yq98p5Z7/food-menu4.jpg" alt="" />
-                </div>
-                <div class="food-description">
-                    <h2 class="food-titile">Food Menu Item 4</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non,
-                        quae.
-                    </p>
-                    <p class="food-price">Price: &#8377; 250</p>
-                </div>
-            </div>
-            <div class="food-menu-item">
-                <div class="food-img">
-                    <img src="https://i.postimg.cc/KYnDqxkP/food-menu5.jpg" alt="" />
-                </div>
-                <div class="food-description">
-                    <h2 class="food-titile">Food Menu Item 5</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non,
-                        quae.
-                    </p>
-                    <p class="food-price">Price: &#8377; 250</p>
-                </div>
-            </div>
-            <div class="food-menu-item">
-                <div class="food-img">
-                    <img src="https://i.postimg.cc/Jnxc8xQt/food-menu6.jpg" alt="" />
-                </div>
-                <div class="food-description">
-                    <h2 class="food-titile">Food Menu Item 6</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non,
-                        quae.
-                    </p>
-                    <p class="food-price">Price: &#8377; 250</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="testimonials">
-        <h2 class="testimonial-title">What Our Customers Say</h2>
-        <div class="testimonial-container container">
-            <div class="testimonial-box">
-                <div class="customer-detail">
-                    <div class="customer-photo">
-                        <img src="https://i.postimg.cc/5Nrw360Y/male-photo1.jpg" alt="" />
-                        <p class="customer-name">Ross Lee</p>
-                    </div>
-                </div>
-                <div class="star-rating">
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                </div>
-                <p class="testimonial-text">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Impedit
-                    voluptas cupiditate aspernatur odit doloribus non.
+                    Discover a world of delicious flavours, fresh ingredients,
+                    and unforgettable dining experiences.
                 </p>
 
-            </div>
-            <div class="testimonial-box">
-                <div class="customer-detail">
-                    <div class="customer-photo">
-                        <img src="https://i.postimg.cc/sxd2xCD2/female-photo1.jpg" alt="" />
-                        <p class="customer-name">Amelia Watson</p>
+                <div class="hero-buttons">
+                    <a href="#food-menu" class="btn btn-primary">
+                        Explore Menu <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#about" class="btn btn-outline">
+                        Discover Our Story
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>10+</strong>
+                        <span>Years Experience</span>
+                    </div>
+                    <div>
+                        <strong>50+</strong>
+                        <span>Signature Dishes</span>
+                    </div>
+                    <div>
+                        <strong>4.9</strong>
+                        <span>Customer Rating</span>
                     </div>
                 </div>
-                <div class="star-rating">
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                </div>
-                <p class="testimonial-text">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Impedit
-                    voluptas cupiditate aspernatur odit doloribus non.
-                </p>
-
             </div>
-            <div class="testimonial-box">
-                <div class="customer-detail">
-                    <div class="customer-photo">
-                        <img src="https://i.postimg.cc/fy90qvkV/male-photo3.jpg" alt="" />
-                        <p class="customer-name">Ben Roy</p>
+
+            <div class="hero-scroll">
+                <span></span> SCROLL TO EXPLORE
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about section-padding" id="about">
+            <div class="container about-grid">
+
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=85"
+                        alt="Restaurant dining experience">
+                    <div class="experience-card">
+                        <strong>10+</strong>
+                        <span>Years of<br>Excellence</span>
                     </div>
                 </div>
-                <div class="star-rating">
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
+
+                <div class="about-content">
+                    <span class="section-tag">OUR STORY</span>
+
+                    <h2>Passion for food,<br><span>love for flavours.</span></h2>
+
+                    <p>
+                        At AP Bistro, we believe great food brings people together.
+                        Every dish is thoughtfully prepared using fresh ingredients,
+                        creative recipes, and a passion for exceptional taste.
+                    </p>
+
+                    <p>
+                        From comforting classics to exciting new flavours,
+                        we make every meal a memorable experience.
+                    </p>
+
+                    <a href="#food-menu" class="text-link">
+                        Discover Our Menu <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
-                <p class="testimonial-text">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Impedit
-                    voluptas cupiditate aspernatur odit doloribus non.
+
+            </div>
+        </section>
+
+        <!-- Food Categories -->
+        <section class="categories section-padding" id="food">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">EXPLORE OUR COLLECTION</span>
+                    <h2>Freshness in <span>Every Bite</span></h2>
+                    <p>Carefully selected ingredients for a delightful experience.</p>
+                </div>
+
+                <div class="category-grid">
+
+                    <article class="category-card">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&q=85"
+                            alt="Fresh fruits and healthy food">
+                        <div class="category-content">
+                            <span>01 / FRESH & NATURAL</span>
+                            <h3>Fresh Fruits</h3>
+                            <a href="#food-menu">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=900&q=85"
+                            alt="Fresh vegetables">
+                        <div class="category-content">
+                            <span>02 / FARM FRESH</span>
+                            <h3>Vegetables</h3>
+                            <a href="#food-menu">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=85"
+                            alt="Freshly baked bread">
+                        <div class="category-content">
+                            <span>03 / WHOLESOME GOODNESS</span>
+                            <h3>Bakery & Grains</h3>
+                            <a href="#food-menu">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section section-padding" id="food-menu">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">MADE WITH LOVE</span>
+                    <h2>Our Special <span>Menu</span></h2>
+                    <p>Explore our chef's selection of delicious favourites.</p>
+                </div>
+
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-filter="all">All Dishes</button>
+                    <button class="filter-btn" data-filter="main">Main Course</button>
+                    <button class="filter-btn" data-filter="salad">Salads</button>
+                    <button class="filter-btn" data-filter="dessert">Desserts</button>
+                </div>
+
+                <div class="menu-grid">
+
+                    <article class="menu-card" data-category="main">
+                        <div class="menu-image">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=85"
+                                alt="Italian pizza">
+                            <span class="dish-label">POPULAR</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title">
+                                <h3>Classic Italian Pizza</h3>
+                                <span class="price">₹299</span>
+                            </div>
+                            <p>Freshly baked pizza with rich cheese and herbs.</p>
+                            <div class="menu-rating">
+                                <span>★★★★★</span> <small>4.9 (120 reviews)</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card" data-category="main">
+                        <div class="menu-image">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=85"
+                                alt="Gourmet burger">
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title">
+                                <h3>Gourmet Burger</h3>
+                                <span class="price">₹249</span>
+                            </div>
+                            <p>Juicy burger with fresh vegetables and special sauce.</p>
+                            <div class="menu-rating">
+                                <span>★★★★★</span> <small>4.8 (98 reviews)</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card" data-category="salad">
+                        <div class="menu-image">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=85"
+                                alt="Healthy salad">
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title">
+                                <h3>Garden Fresh Salad</h3>
+                                <span class="price">₹179</span>
+                            </div>
+                            <p>A refreshing mix of greens, vegetables and dressing.</p>
+                            <div class="menu-rating">
+                                <span>★★★★★</span> <small>4.9 (75 reviews)</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card" data-category="main">
+                        <div class="menu-image">
+                            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=85"
+                                alt="Creamy pasta">
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title">
+                                <h3>Creamy Italian Pasta</h3>
+                                <span class="price">₹279</span>
+                            </div>
+                            <p>Delicious creamy pasta with aromatic herbs.</p>
+                            <div class="menu-rating">
+                                <span>★★★★★</span> <small>4.8 (86 reviews)</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card" data-category="dessert">
+                        <div class="menu-image">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=85"
+                                alt="Chocolate cake">
+                            <span class="dish-label">CHEF'S CHOICE</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title">
+                                <h3>Chocolate Delight</h3>
+                                <span class="price">₹159</span>
+                            </div>
+                            <p>Rich chocolate cake for your sweet cravings.</p>
+                            <div class="menu-rating">
+                                <span>★★★★★</span> <small>5.0 (110 reviews)</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card" data-category="dessert">
+                        <div class="menu-image">
+                            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=85"
+                                alt="Fresh dessert">
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title">
+                                <h3>Berry Cream Dessert</h3>
+                                <span class="price">₹189</span>
+                            </div>
+                            <p>A creamy dessert topped with fresh seasonal berries.</p>
+                            <div class="menu-rating">
+                                <span>★★★★★</span> <small>4.9 (65 reviews)</small>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="cta-section">
+            <div class="container cta-content">
+                <span class="section-tag">YOUR TABLE IS WAITING</span>
+                <h2>Good food deserves<br><span>great company.</span></h2>
+                <p>Make your next meal a special one.</p>
+                <a href="#contact" class="btn btn-primary">
+                    Get In Touch <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials section-padding" id="testimonials">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">CUSTOMER STORIES</span>
+                    <h2>What People <span>Say</span></h2>
+                    <p>Experiences that make us proud.</p>
+                </div>
+
+                <div class="testimonial-grid">
+
+                    <article class="testimonial-card">
+                        <div class="quote-icon">“</div>
+                        <div class="review-stars">★★★★★</div>
+                        <p>
+                            Amazing food, beautiful presentation and a wonderful
+                            atmosphere. Definitely worth visiting!
+                        </p>
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">RL</div>
+                            <div>
+                                <h4>Ross Lee</h4>
+                                <small>Food Enthusiast</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <div class="quote-icon">“</div>
+                        <div class="review-stars">★★★★★</div>
+                        <p>
+                            Every dish was full of flavour. The quality and
+                            service made our dining experience special.
+                        </p>
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">AW</div>
+                            <div>
+                                <h4>Amelia Watson</h4>
+                                <small>Regular Customer</small>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="testimonial-card">
+                        <div class="quote-icon">“</div>
+                        <div class="review-stars">★★★★★</div>
+                        <p>
+                            A perfect place for great food and good memories.
+                            I would happily recommend it to everyone.
+                        </p>
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">BR</div>
+                            <div>
+                                <h4>Ben Roy</h4>
+                                <small>Happy Customer</small>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact-section section-padding" id="contact">
+            <div class="container contact-grid">
+
+                <div class="contact-content">
+                    <span class="section-tag">LET'S CONNECT</span>
+                    <h2>We'd love to<br><span>hear from you.</span></h2>
+                    <p>
+                        Have a question, suggestion or feedback?
+                        Send us a message and we'll be happy to connect.
+                    </p>
+
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Get in touch with our team</span>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>We're happy to hear from you</span>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+
+                    <h3>Send a Message</h3>
+
+                    <div class="form-row">
+                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="email" id="email" placeholder="Your Email" required>
+                    </div>
+
+                    <input type="text" id="subject" placeholder="Subject" required>
+
+                    <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Send Message <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                    <p class="form-note" id="form-note">
+                        This demo form opens your email application.
+                    </p>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <span class="logo-icon">AP</span>
+                        <span>AP <strong>BISTRO</strong></span>
+                    </a>
+                    <p>Good food, great flavours and unforgettable moments.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Explore</h4>
+                    <a href="#about">Our Story</a>
+                    <a href="#food">Categories</a>
+                    <a href="#food-menu">Our Menu</a>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <a href="#testimonials">Reviews</a>
+                    <a href="#contact">Contact Us</a>
+                    <a href="https://github.com/abhisek2004" target="_blank"
+                        rel="noopener noreferrer">Developer AP</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 AP Bistro. All rights reserved.</p>
+                <p>Designed & Developed with <span>♥</span> by
+                    <a href="https://github.com/abhisek2004" target="_blank"
+                        rel="noopener noreferrer">Developer AP</a>
                 </p>
-
-            </div>
-        </div>
-    </section>
-    <section id="contact">
-        <div class="contact-container container">
-            <div class="contact-img">
-                <img src="https://i.postimg.cc/1XvYM67V/restraunt2.jpg" alt="" />
             </div>
 
-            <div class="form-container">
-                <h2>Contact Us</h2>
-                <input type="text" placeholder="Your Name" />
-                <input type="email" placeholder="E-Mail" />
-                <textarea cols="30" rows="6" placeholder="Type Your Message"></textarea>
-                <a href="#" class="btn btn-primary">Submit</a>
-            </div>
         </div>
-    </section>
-    <footer id="footer">
-        <h2>Restraunt &copy; all rights reserved</h2>
     </footer>
+
+    <script src="app.js"></script>
+
 </body>
-<!-- 
-    .................../ JS Code for smooth scrolling /...................... -->
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="app.js"></script>
-
 </html>
