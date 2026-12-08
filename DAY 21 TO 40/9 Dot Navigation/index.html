@@ -1,42 +1,206 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
-	<head>
-		<title>9 Dots Menu | v-14</title>
-		<link rel="stylesheet" type="text/css" href="style.css">
-	</head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
 
-	<body>
-		<div class="main">
-			<div class="navigation">
-				<span style="--i:0;--x:-1;--y:0;"><ion-icon name="camera-outline"></ion-icon></span>
-				<span style="--i:1;--x:1;--y:0;"><ion-icon name="diamond-outline"></ion-icon></span>
-				<span style="--i:2;--x:0;--y:-1;"><ion-icon name="chatbubble-outline"></ion-icon></span>
-				<span style="--i:3;--x:0;--y:1;"><ion-icon name="alarm-outline"></ion-icon></span>
-				<span style="--i:4;--x:-1;--y:1;"><ion-icon name="game-controller-outline"></ion-icon></span>
-				<span style="--i:5;--x:-1;--y:-1;"><ion-icon name="moon-outline"></ion-icon></span>
-				<span style="--i:6;--x:1;--y:-1;"><ion-icon name="water-outline"></ion-icon></span>
-				<span style="--i:7;--x:1;--y:1;"><ion-icon name="time-outline"></ion-icon></span>
-			</div>
-			<div class="close"><ion-icon name="close-outline"></ion-icon></div>
-		</div>
+    <title>Developer AP | 9 Dots Menu</title>
 
-		<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-		<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-		<script>
-			let navigation = document.querySelector('.navigation');
-			let close = document.querySelector('.close');
-			navigation.onclick = function () {
-				navigation.classList.add('active');
-			}
-			close.onclick = function () {
-				navigation.classList.remove('active');
-			}
-		</script>
-		<footer>
-			<a href="https://github.com/abhisek2004">@ Created and Design By Abhisek Panda</a>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-		</footer>
-	</body>
+    <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
 
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <main class="page">
+
+        <!-- Header -->
+        <header class="header">
+
+            <a href="#" class="brand">
+                <div class="brand-icon">
+                    <ion-icon name="code-slash-outline"></ion-icon>
+                </div>
+                <span>DEVELOPER <strong>AP</strong></span>
+            </a>
+
+            <div class="header-label">
+                <span class="online-dot"></span>
+                INTERACTIVE UI
+            </div>
+
+        </header>
+
+        <!-- Main Content -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    <span></span> CREATIVE INTERACTION
+                </span>
+
+                <h1>Explore the <span>Possibilities.</span></h1>
+
+                <p>
+                    One click. Nine possibilities.
+                    Experience a beautiful interactive navigation menu
+                    designed with creativity and precision.
+                </p>
+
+                <div class="instructions">
+                    <ion-icon name="finger-print-outline"></ion-icon>
+                    Click the menu to explore
+                </div>
+
+            </div>
+
+            <!-- 9 Dots Menu -->
+            <div class="menu-wrapper">
+
+                <div class="menu-glow"></div>
+
+                <div class="navigation" id="navigation">
+
+                    <button class="menu-trigger" id="menu-trigger"
+                        aria-label="Open navigation menu" aria-expanded="false">
+
+                        <span class="trigger-dots">
+                            <i></i><i></i><i></i>
+                            <i></i><i></i><i></i>
+                            <i></i><i></i><i></i>
+                        </span>
+
+                        <ion-icon class="trigger-close" name="close-outline"></ion-icon>
+
+                    </button>
+
+                    <div class="menu-items">
+
+                        <a href="#home" class="menu-item item-0" style="--i:0; --x:-1; --y:-1;"
+                            aria-label="Home">
+                            <ion-icon name="home-outline"></ion-icon>
+                            <span>Home</span>
+                        </a>
+
+                        <a href="#about" class="menu-item item-1" style="--i:1; --x:0; --y:-1;"
+                            aria-label="About">
+                            <ion-icon name="person-outline"></ion-icon>
+                            <span>About</span>
+                        </a>
+
+                        <a href="#gallery" class="menu-item item-2" style="--i:2; --x:1; --y:-1;"
+                            aria-label="Gallery">
+                            <ion-icon name="camera-outline"></ion-icon>
+                            <span>Gallery</span>
+                        </a>
+
+                        <a href="#projects" class="menu-item item-3" style="--i:3; --x:-1; --y:0;"
+                            aria-label="Projects">
+                            <ion-icon name="layers-outline"></ion-icon>
+                            <span>Projects</span>
+                        </a>
+
+                        <a href="#contact" class="menu-item item-4" style="--i:4; --x:1; --y:0;"
+                            aria-label="Contact">
+                            <ion-icon name="chatbubble-outline"></ion-icon>
+                            <span>Contact</span>
+                        </a>
+
+                        <a href="#settings" class="menu-item item-5" style="--i:5; --x:-1; --y:1;"
+                            aria-label="Settings">
+                            <ion-icon name="settings-outline"></ion-icon>
+                            <span>Settings</span>
+                        </a>
+
+                        <a href="#games" class="menu-item item-6" style="--i:6; --x:0; --y:1;"
+                            aria-label="Games">
+                            <ion-icon name="game-controller-outline"></ion-icon>
+                            <span>Games</span>
+                        </a>
+
+                        <a href="#favorites" class="menu-item item-7" style="--i:7; --x:1; --y:1;"
+                            aria-label="Favorites">
+                            <ion-icon name="heart-outline"></ion-icon>
+                            <span>Favorites</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="menu-caption">
+                    <span class="caption-dot"></span>
+                    <span id="menu-status">MENU CLOSED</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="about">
+
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <ion-icon name="sparkles-outline"></ion-icon>
+                </div>
+                <h3>Modern Design</h3>
+                <p>Elegant glass effects and beautiful gradients.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <ion-icon name="flash-outline"></ion-icon>
+                </div>
+                <h3>Smooth Animation</h3>
+                <p>Fluid transitions with interactive movements.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon pink">
+                    <ion-icon name="phone-portrait-outline"></ion-icon>
+                </div>
+                <h3>Fully Responsive</h3>
+                <p>Designed to work across desktop and mobile.</p>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+
+            <div class="footer-line"></div>
+
+            <p>
+                Crafted with <span>♥</span> by
+                <a href="https://github.com/abhisek2004" target="_blank"
+                    rel="noopener noreferrer">Developer AP</a>
+            </p>
+
+            <small>© 2026 Developer AP. All rights reserved.</small>
+
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
 </html>
