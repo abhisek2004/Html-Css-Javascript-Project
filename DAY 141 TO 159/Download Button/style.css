@@ -1,183 +1,295 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6366f1;
+    --secondary: #06b6d4;
+    --white: #ffffff;
+    --background: #080d1c;
+    --glow: rgba(99, 102, 241, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
 body {
-	width: 100%;
-	height: 100%;
-	margin: 0;
-	padding: 0;
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    background: var(--background);
 }
 
 #ms-container {
-	width: 100%;
-	height: 100vh;
-	background: #1c9cf2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.2), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.16), transparent 35%),
+        linear-gradient(135deg, #080d1c, #111a35 55%, #10152a);
 }
 
+/* Background glow */
+
+#ms-container::before,
+#ms-container::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#ms-container::before {
+    top: -150px;
+    left: -100px;
+    background: #6366f1;
+}
+
+#ms-container::after {
+    right: -120px;
+    bottom: -150px;
+    background: #06b6d4;
+}
+
+/* Main download circle */
+
 .ms-content {
-	position: absolute;
-	width: 200px;
-	height: 200px;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	margin: auto;
-	border: 10px solid #2ea4f2;
-	border-radius: 100%;
+    position: absolute;
+    inset: 0;
+    width: 220px;
+    height: 220px;
+    margin: auto;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow:
+        0 0 50px rgba(99, 102, 241, 0.12),
+        inset 0 0 30px rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .ms-content-inside {
-	width: 100%;
-	height: 100%;
-	position: relative;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.025);
 }
+
+/* Hide checkbox */
+
+#ms-download {
+    display: none;
+}
+
+/* Download animation container */
 
 .ms-line-down-container {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	transform: rotate(0deg);
-	transition: transform 0s ease;
-}
-#ms-download {
-	display: none;
-}
-#ms-download:checked ~ .ms-line-down-container {
-	transform: rotate(-360deg);
-	transition: transform 1.5s ease 1.25s;
+    position: absolute;
+    inset: 0;
+    transform: rotate(0deg);
+    transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+#ms-download:checked ~ .ms-line-down-container {
+    transform: rotate(-360deg);
+    transition-delay: 1.1s;
+}
+
+/* Download arrow stem */
+
 .ms-line-down {
-	position: absolute;
-	top: 0;
-	right: 0;
-	left: 0;
-	bottom: 0;
-	margin: auto;
-	width: 10px;
-	height: 125px;
-	background: #FFFFFF;
-	border-radius: 50px;
-	transition: height .5s ease;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 10px;
+    height: 115px;
+    margin: auto;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff, #a5f3fc);
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.4);
+    transition:
+        height 0.45s ease,
+        top 0.45s ease;
 }
 
 #ms-download:checked ~ .ms-line-down-container .ms-line-down {
-	height: 10px;
-	top: -20px;
-	animation: ms-bounce .5s forwards .55s;
-}
-#ms-download:checked ~ .ms-line-down-container .ms-line-down:before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: -94px;
-	right: 0;
-	bottom: 0;
-	width: 200px;
-	height: 200px;
-	border: 10px solid transparent;
-	border-radius: 100%;
-	animation: ms-border-fill .5s forwards 3s;
+    top: -20px;
+    height: 10px;
+    animation: ms-bounce 0.65s forwards 0.5s;
 }
 
+/* Circular completion border */
+
+#ms-download:checked ~ .ms-line-down-container .ms-line-down::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -94px;
+    width: 200px;
+    height: 200px;
+    border: 10px solid transparent;
+    border-radius: 50%;
+    animation: ms-border-fill 0.6s forwards 2.6s;
+}
+
+/* Arrow head */
+
 .ms-line-point {
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	margin: auto;
-	width: 58px;
-	height: 130px;
-	transition: height .15s ease .45s;
+    position: absolute;
+    inset: 0;
+    width: 58px;
+    height: 125px;
+    margin: auto;
+    transition: height 0.3s ease 0.35s;
 }
 
 #ms-download:checked ~ .ms-line-point {
-	height: 60px;
+    height: 60px;
 }
 
-#ms-download:checked ~ .ms-line-point:before {
-	transform: rotate(90deg);
-	right: -10px;
-	animation: ms-check-right .25s forwards 3s;
+.ms-line-point::before,
+.ms-line-point::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    width: 10px;
+    height: 72px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff, #a5f3fc);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.35);
+    transition:
+        transform 0.3s ease 0.4s,
+        left 0.3s ease 0.4s,
+        right 0.3s ease 0.4s;
 }
 
-#ms-download:checked ~ .ms-line-point:after {
-	transform: rotate(-90deg);
-	left: -10px;
-	animation: ms-check-left .25s forwards 3s;
+.ms-line-point::before {
+    right: 0;
+    transform: rotate(45deg);
 }
 
-.ms-line-point:before,
-.ms-line-point:after {
-	content: '';
-	position: absolute;
-	width: 10px;
-	height: 75px;
-	bottom: -10px;
-	background: #FFFFFF;
-	border-radius: 50px;
-	transition: transform .15s ease .47s, left .15s ease .47s, right .15s ease .47s;
+.ms-line-point::after {
+    left: 0;
+    transform: rotate(-45deg);
 }
 
-.ms-line-point:before {
-	right: 0px;
-	transform: rotate(45deg);
+/* Transform arrow into checkmark */
+
+#ms-download:checked ~ .ms-line-point::before {
+    right: -10px;
+    transform: rotate(90deg);
+    animation: ms-check-right 0.35s forwards 2.6s;
 }
 
-.ms-line-point:after {
-	left: 0px;
-	transform: rotate(-45deg);
+#ms-download:checked ~ .ms-line-point::after {
+    left: -10px;
+    transform: rotate(-90deg);
+    animation: ms-check-left 0.35s forwards 2.6s;
 }
+
+/* Animations */
 
 @keyframes ms-bounce {
-	0% {
-		top: -20px;
-	}
-	25% {
-		top: -250px;
-	}
-	50% {
-		top: -275px;
-	}
-	100% {
-		top: -190px;
-	}
+    0% {
+        top: -20px;
+    }
+
+    25% {
+        top: -220px;
+    }
+
+    50% {
+        top: -245px;
+    }
+
+    100% {
+        top: -180px;
+    }
 }
 
 @keyframes ms-check-left {
-	0% {
-		transform: rotate(-90deg);
-		left: -10px;
-		height: 75px;
-	}
-	100% {
-		transform: rotate(-45deg);
-		left: 0px;
-		height: 45px;
-	}
+    0% {
+        left: -10px;
+        height: 72px;
+        transform: rotate(-90deg);
+    }
+
+    100% {
+        left: 0;
+        height: 42px;
+        transform: rotate(-45deg);
+    }
 }
 
 @keyframes ms-check-right {
-	0% {
-		transform: rotate(90deg);
-		right: -10px;
-		height: 75px;
-		bottom: -10px;
-	}
-	100% {
-		transform: rotate(45deg);
-		right: 10px;
-		height: 80px;
-		bottom: -15px;
-	}
+    0% {
+        right: -10px;
+        bottom: -10px;
+        height: 72px;
+        transform: rotate(90deg);
+    }
+
+    100% {
+        right: 10px;
+        bottom: -15px;
+        height: 78px;
+        transform: rotate(45deg);
+    }
 }
 
 @keyframes ms-border-fill {
-	0% {
-		border: 10px solid transparent;
-	}
-	100% {
-		border: 10px solid #FFFFFF;
-	}
+    from {
+        border-color: transparent;
+        box-shadow: 0 0 0 transparent;
+    }
+
+    to {
+        border-color: #ffffff;
+        box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .ms-content {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
