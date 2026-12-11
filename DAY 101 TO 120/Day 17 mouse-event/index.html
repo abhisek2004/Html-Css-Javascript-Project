@@ -1,24 +1,99 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mouse Event</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="container">
-      <div class="mouse-event">
-        20
-        <h4>Mouse X Prosition(px)</h4>
-      </div>
-      <div class="mouse-event">
-        20
-        <h4>Mouse Y Prosition(px)</h4>
-      </div>
-    </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1c">
+    <meta name="description" content="A modern interactive mouse position tracker.">
+    <title>Mouse Tracker | Developer AP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header class="header">
+            <a href="#" class="logo">
+                <span class="logo-icon">AP</span>
+                <span>Developer<span class="logo-highlight">AP</span></span>
+            </a>
+            <div class="status">
+                <span class="status-dot"></span>
+                <span id="tracking-status">Tracking Active</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <span class="eyebrow">INTERACTIVE EXPERIENCE</span>
+            <h1>Mouse <span>Tracker.</span></h1>
+            <p>Move your mouse anywhere on the screen and watch your coordinates update in real time.</p>
+        </section>
+
+        <section class="tracker">
+            <div class="tracker-top">
+                <div>
+                    <h2>Live Coordinates</h2>
+                    <p>Your cursor position in pixels</p>
+                </div>
+                <div class="live-badge">
+                    <span></span> LIVE
+                </div>
+            </div>
+
+            <div class="coordinate-grid">
+                <article class="coordinate-card x-card">
+                    <div class="card-icon">↔</div>
+                    <span class="coordinate-label">HORIZONTAL POSITION</span>
+                    <div class="coordinate-value">
+                        <span id="mouse-x">0</span>
+                        <small>PX</small>
+                    </div>
+                    <div class="card-footer">Mouse X Position</div>
+                </article>
+
+                <article class="coordinate-card y-card">
+                    <div class="card-icon">↕</div>
+                    <span class="coordinate-label">VERTICAL POSITION</span>
+                    <div class="coordinate-value">
+                        <span id="mouse-y">0</span>
+                        <small>PX</small>
+                    </div>
+                    <div class="card-footer">Mouse Y Position</div>
+                </article>
+            </div>
+
+            <div class="tracker-bottom">
+                <div class="info-item">
+                    <span class="info-label">SCREEN WIDTH</span>
+                    <strong id="screen-width">0 px</strong>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">SCREEN HEIGHT</span>
+                    <strong id="screen-height">0 px</strong>
+                </div>
+                <button id="reset-btn" class="reset-btn" type="button">
+                    ↻ Reset Position
+                </button>
+            </div>
+        </section>
+
+        <section class="instruction">
+            <div class="instruction-icon">✦</div>
+            <div>
+                <h3>Give it a try!</h3>
+                <p>Move your cursor around the page to explore the live mouse tracking experience.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed & Developed with <span>♥</span> by <a href="https://github.com/abhisek2004" target="_blank" rel="noopener noreferrer">Developer AP</a></p>
+            <span class="footer-tag">MOUSE TRACKER v1.0</span>
+        </footer>
+    </main>
 
     <script src="index.js"></script>
-  </body>
+</body>
 </html>
