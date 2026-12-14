@@ -1,102 +1,212 @@
-*{
+
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: #10131c;
-}
-
-.navigation{
-    position: relative;
-    width: 70px;
-    height: 70px;
-    background: #212532;
-    border-radius: 10px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: .5s;
-    transition-delay: .8s;
-}
-.navigation.active{
-    width: 200px;
-    height: 200px;
-    transition-delay: 0s;
-}
-
-.navigation span{
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #fff;
-    border-radius: 50%;
-    transform: translate(calc(12px * var(--x)), calc(12px * var(--y)));
-    transition: transform .5s, width .5s, height .5s, background .5s;
-    transition-delay: calc(.1s * var(--i));
-}
-.navigation.active span{
-    width: 45px;
-    height: 45px;
-    background: #333849;
-    transform: translate(calc(60px * var(--x)), calc(60px * var(--y)));
-}
-
-.navigation span ion-icon{
-    transition: .5s;
-    font-size: 0em;
-}
-
-.navigation.active span ion-icon{
-    font-size: 1.35em;
-    color: #fff;
-}
-.navigation.active span:hover ion-icon{
-    color: #2dfc52;
-    filter: drop-shadow(0 0 2px #2dfc52) 
-     drop-shadow(0 0 5px #2dfc52)
-     drop-shadow(0 0 15px #2dfc52);
+:root {
+    --bg-color: #0b1020;
+    --nav-bg: #171f33;
+    --item-bg: #26334d;
+    --accent: #2dfc98;
+    --text-color: #ffffff;
+    --transition: 0.5s ease;
 }
 
 html,
 body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
 }
 
-.content-wrapper {
-    flex: 1;
-    /* This makes the content wrapper take up available space */
+body {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* Center the cards horizontally */
     justify-content: center;
-    /* Center the cards vertically */
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(circle at top, #182744, transparent 55%),
+        var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* ================================
+   NAVIGATION CONTAINER
+================================ */
+.navigation {
+    position: relative;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nav-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+    transition: width 0.6s ease, height 0.6s ease,
+                border-radius 0.5s ease;
+    transition-delay: 0.7s;
+}
+
+.navigation.active {
+    width: 230px;
+    height: 230px;
+    border-radius: 35px;
+    transition-delay: 0s;
+}
+
+/* ================================
+   NAVIGATION ITEMS
+================================ */
+.navigation span {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--accent);
+    border-radius: 50%;
+
+    transform: translate(
+        calc(13px * var(--x)),
+        calc(13px * var(--y))
+    );
+
+    transition:
+        transform 0.6s ease,
+        width 0.5s ease,
+        height 0.5s ease,
+        background 0.4s ease,
+        border-radius 0.4s ease;
+
+    transition-delay: calc(0.08s * var(--i));
+}
+
+.navigation.active span {
+    width: 52px;
+    height: 52px;
+    border-radius: 17px;
+    background: var(--item-bg);
+
+    transform: translate(
+        calc(75px * var(--x)),
+        calc(75px * var(--y))
+    );
+}
+
+/* ================================
+   ICON STYLING
+================================ */
+.navigation span ion-icon {
+    font-size: 0;
+    color: var(--text-color);
+    transition: 0.4s ease;
+}
+
+.navigation.active span ion-icon {
+    font-size: 1.5rem;
+}
+
+.navigation.active span:hover {
+    background: var(--accent);
+    box-shadow: 0 0 20px rgba(45, 252, 152, 0.4);
+    transform: translate(
+        calc(75px * var(--x)),
+        calc(75px * var(--y))
+    ) scale(1.12);
+}
+
+.navigation.active span:hover ion-icon {
+    color: #10131c;
+    filter: none;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+.content-wrapper {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
 }
 
 .card {
     margin: 20px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================
+   FOOTER
+================================ */
 footer {
-    /* background-color: #00ffe1; */
+    width: 100%;
+    min-height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    color: #fa0404be;
-    height: 20px;
-    margin: 0 20px;
-    padding-top: 20px;
-    font-size: 25px;
+    padding: 15px 20px;
+    margin-top: auto;
+
+    color: #aab5ca;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 480px) {
+    .navigation.active {
+        width: 210px;
+        height: 210px;
+    }
+
+    .navigation.active span {
+        width: 45px;
+        height: 45px;
+    }
+
+    .navigation.active span:hover {
+        transform: translate(
+            calc(75px * var(--x)),
+            calc(75px * var(--y))
+        ) scale(1.08);
+    }
+
+    .card {
+        width: 90%;
+        margin: 12px;
+    }
+
+    footer {
+        font-size: 12px;
+    }
 }
