@@ -1,31 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Image Slider</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css"
-      integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="slider-container">
-      <div class="image-container">
-        <img src="https://picsum.photos/id/237/500/300" alt="image" />
-        <img src="https://picsum.photos/id/1/500/300" alt="image" />
-        <img src="https://picsum.photos/id/10/500/300" alt="image" />
-        <img src="https://picsum.photos/id/20/500/300" alt="image" />
-        <img src="https://picsum.photos/id/200/500/300" alt="image" />
-      </div>
-      <i class="fas fa-angle-double-left btn prev"></i>
-      <i class="fas fa-angle-double-right btn next"></i>
-    </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
+
+    <title>Modern Image Slider</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="page">
+
+        <header class="header">
+            <span class="tag">✦ VISUAL EXPERIENCE</span>
+            <h1>Explore the <span>World.</span></h1>
+            <p>Beautiful moments, captured in every frame.</p>
+        </header>
+
+        <section class="slider-container" aria-label="Image gallery">
+
+            <div class="slider-track">
+
+                <div class="slide active">
+                    <img src="https://picsum.photos/id/237/1200/700" alt="Dog portrait">
+                    <div class="slide-overlay">
+                        <span>01 / NATURE</span>
+                        <h2>Pure Happiness</h2>
+                        <p>Discover beauty in the little things.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://picsum.photos/id/1/1200/700" alt="Creative workspace">
+                    <div class="slide-overlay">
+                        <span>02 / LIFESTYLE</span>
+                        <h2>Creative Moments</h2>
+                        <p>Every day is a new opportunity.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://picsum.photos/id/10/1200/700" alt="Forest landscape">
+                    <div class="slide-overlay">
+                        <span>03 / ADVENTURE</span>
+                        <h2>Into the Wild</h2>
+                        <p>Find your peace in nature.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://picsum.photos/id/20/1200/700" alt="Mountain landscape">
+                    <div class="slide-overlay">
+                        <span>04 / DISCOVERY</span>
+                        <h2>Beyond Limits</h2>
+                        <p>Explore places beyond imagination.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://picsum.photos/id/200/1200/700" alt="Beautiful scenery">
+                    <div class="slide-overlay">
+                        <span>05 / MOMENTS</span>
+                        <h2>Beautiful Memories</h2>
+                        <p>Make every moment unforgettable.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="nav-btn prev" aria-label="Previous slide">
+                &#10094;
+            </button>
+
+            <button class="nav-btn next" aria-label="Next slide">
+                &#10095;
+            </button>
+
+            <!-- Slide Counter -->
+            <div class="slide-counter">
+                <span class="current">01</span>
+                <span class="separator">/</span>
+                <span class="total">05</span>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination"></div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>DESIGNED WITH <span class="heart">♥</span> BY YOU</span>
+        </footer>
+
+    </main>
+
     <script src="index.js"></script>
-  </body>
+</body>
 </html>
