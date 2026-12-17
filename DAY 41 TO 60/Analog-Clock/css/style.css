@@ -1,183 +1,105 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-body {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #111;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b18">
 
-.container {
-    position: relative;
-}
+    <title>Modern 3D Analog Clock</title>
 
-.container .circle {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    animation: 2s ease-in infinite alternate;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-.container .circle:nth-child(1) {
-    width: 180px;
-    height: 180px;
-    top: -60px;
-    left: -60px;
-    background: linear-gradient(
-        #e524c3, #8626b2
-    );
-    animation-name: move-up;
-}
+    <link rel="stylesheet" href="style.css">
+</head>
 
-@keyframes move-up {
-    to {
-        transform: translateY(-10px);
-    }
-}
+<body>
 
-.container .circle:nth-child(2) {
-    width: 120px;
-    height: 120px;
-    bottom: -20px;
-    right: -20px;
-    background: linear-gradient(
-        #d64612, #e48307
-    );
-    animation-name: move-down;
-}
+    <main class="page">
 
-@keyframes move-down {
-    to {
-        transform: translateY(10px);
-    }
-}
+        <header class="header">
+            <div class="brand">
+                <span class="brand-icon">◷</span>
+                CHRONO<span>TIME</span>
+            </div>
 
-.clock {
-    width: 350px;
-    height: 350px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid rgba(255, 255, 255, .1);
-    border-radius: 50%;
-    backdrop-filter: blur(15px);
-    background: rgba(255, 255, 255, .05);
-    box-shadow: 0 0 30px rgba(0, 0, 0, .2);
-}
+            <div class="live-status">
+                <span class="live-dot"></span>
+                LIVE
+            </div>
+        </header>
 
-.clock .clock-bg img {
-    width: 100%;
-    height: 100%;
-}
+        <section class="clock-section">
 
-.clock::before {
-    content: '';
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    background: #fff;
-    border-radius: 50%;
-    z-index: 15;
-}
+            <div class="heading">
+                <span class="eyebrow">PRECISION IN EVERY SECOND</span>
+                <h1>Time <span>Never Stops.</span></h1>
+                <p>A beautiful way to keep track of every moment.</p>
+            </div>
 
-.clock .hour,
-.clock .minute,
-.clock .second {
-    position: absolute;
-}
+            <!-- Animated Background Orbs -->
+            <div class="clock-wrapper">
 
-.clock .hour,
-.clock .hour .hr {
-    width: 160px;
-    height: 160px;
-}
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+                <div class="orb orb-three"></div>
 
-.clock .minute,
-.clock .minute .min {
-    width: 190px;
-    height: 190px;
-}
+                <!-- Analog Clock -->
+                <div class="clock">
 
-.clock .second,
-.clock .second .sec {
-    width: 230px;
-    height: 230px;
-}
+                    <div class="clock-inner">
 
-.clock .hour .hr,
-.clock .minute .min,
-.clock .second .sec {
-    display: flex;
-    justify-content: center;
-    position: absolute;
-    border-radius: 50%;
-}
+                        <div class="clock-numbers" id="numbers"></div>
 
-.clock .hour .hr::before {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 80px;
-    background: #ff3d68;
-    z-index: 10;
-    border-radius: 10px;
-}
+                        <div class="clock-ticks" id="ticks"></div>
 
-.clock .minute .min::before {
-    content: '';
-    position: absolute;
-    width: 4px;
-    height: 90px;
-    background: #39a2db;
-    z-index: 11;
-    border-radius: 8px;
-}
+                        <!-- Clock Hands -->
+                        <div class="hand hour-hand" id="hourHand">
+                            <span></span>
+                        </div>
 
-.clock .second .sec::before {
-    content: '';
-    position: absolute;
-    width: 3px;
-    height: 140px;
-    background: #fff;
-    z-index: 12;
-    border-radius: 2px;
-}
+                        <div class="hand minute-hand" id="minuteHand">
+                            <span></span>
+                        </div>
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
+                        <div class="hand second-hand" id="secondHand">
+                            <span></span>
+                        </div>
 
-.content-wrapper {
-    flex: 1;
-    /* This makes the content wrapper take up available space */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    /* Center the cards horizontally */
-    justify-content: center;
-    /* Center the cards vertically */
-}
+                        <div class="center-dot"></div>
 
-.card {
-    margin: 20px;
-}
+                    </div>
 
-footer {
-    /* background-color: #00ffe1; */
-    text-align: center;
-    color: #fa0404be;
-    height: 20px;
-    margin: 0 20px;
-    padding-top: 20px;
-    font-size: 25px;
-}
+                    <div class="clock-brand">CHRONO</div>
+
+                </div>
+
+            </div>
+
+            <!-- Digital Information -->
+            <div class="digital-info">
+
+                <div class="digital-time" id="digitalTime">
+                    00:00:00
+                </div>
+
+                <div class="date" id="date">
+                    Loading date...
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>CRAFTED WITH <span class="heart">♥</span> BY YOU</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
