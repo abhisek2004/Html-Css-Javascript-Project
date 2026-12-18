@@ -1,95 +1,83 @@
 
-        *
-        {
-            margin: 0;
-            padding: 0;
-        }
-        body
-        {
-            background: #000;
-            color: #fff;
-        }
-        .loading
-        {
-            width: fit-content;
-            margin: 30% auto 0;
-            overflow: hidden;
-        }
-        .loading span{
-            display: inline-block;
-            padding: 2px;
-            font-size: 50px;
-            transform: translateY(70px);
-            animation: loading 3s linear infinite;
-        }
-        @keyframes loading {
-            0%{
-                transform: translateY(70px);
-            }
-            20%{
-                transform: translateY(0px);
-            }
-            100%{
-                transform: translateY(0px);
-            }
-        } 
-        .loading span:nth-child(2){
-            animation-delay: 0.2s;
-        }  
-        .loading span:nth-child(3){
-            animation-delay: 0.4s;
-        }  
-        .loading span:nth-child(4){
-            animation-delay: 0.6s;
-        }  
-        .loading span:nth-child(5){
-            animation-delay: 0.8s;
-        }  
-        .loading span:nth-child(6){
-            animation-delay: 1.0s;
-        }  
-        .loading span:nth-child(7){
-            animation-delay: 1.2s;
-        }  
-        .loading span:nth-child(8){
-            animation-delay: 1.4s;
-        }  
-        .loading span:nth-child(9){
-            animation-delay: 1.6s;
-        }  
-        .loading span:nth-child(10){
-            animation-delay: 1.8s;
-        }  
-html,
-body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
 
-.content-wrapper {
-    flex: 1;
-    /* This makes the content wrapper take up available space */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    /* Center the cards horizontally */
-    justify-content: center;
-    /* Center the cards vertically */
-}
+    <title>Modern Loading Animation</title>
 
-.card {
-    margin: 20px;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-footer {
-    /* background-color: #00ffe1; */
-    text-align: center;
-    color: #fa0404be;
-    height: 20px;
-    margin: 0 20px;
-    padding-top: 20px;
-    font-size: 25px;
-}
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="loader-page">
+
+        <div class="loader-card">
+
+            <!-- Logo -->
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span>LOADING<span class="logo-highlight">.UI</span></span>
+            </div>
+
+            <!-- Animated Loader -->
+            <div class="loader-wrapper">
+
+                <div class="loader-glow"></div>
+
+                <div class="loading" aria-label="Loading">
+                    <span>L</span>
+                    <span>O</span>
+                    <span>A</span>
+                    <span>D</span>
+                    <span>I</span>
+                    <span>N</span>
+                    <span>G</span>
+                    <span>.</span>
+                    <span>.</span>
+                    <span>.</span>
+                </div>
+
+            </div>
+
+            <!-- Loading Text -->
+            <div class="loader-info">
+                <h1>Almost There<span>!</span></h1>
+                <p id="loadingText">Preparing your experience...</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+
+                <div class="progress-header">
+                    <span>PLEASE WAIT</span>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                <span class="footer-dot"></span>
+                POWERED BY CREATIVITY
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
