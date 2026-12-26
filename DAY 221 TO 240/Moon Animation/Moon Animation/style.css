@@ -1,113 +1,410 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080b1c;
+    --primary: #a5b4fc;
+    --secondary: #67e8f9;
+    --white: #f8fafc;
+    --muted: #94a3b8;
+}
+
 * {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  font-family: "Montserrat", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-  background-color: #21233c;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 50% 45%, #20264b 0%, transparent 50%),
+        linear-gradient(135deg, #080b1c, #10152e 55%, #080b1c);
 }
-.container {
-  height: 31.25em;
-  width: 31.25em;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  top: 50%;
-  left: 50%;
-  color: #ffffff;
+
+.page {
+    min-height: 100vh;
+    padding: 30px 7%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
 }
-p.letter {
-  font-size: 3.5em;
-  position: absolute;
-  transform: translateY(-50%);
-  top: 50%;
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 70% 20%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 85% 70%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 35% 80%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 55% 55%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 10% 65%, #fff 50%, transparent),
+        radial-gradient(1px 1px at 90% 35%, #fff 50%, transparent);
+    background-size: 350px 350px;
+    opacity: 0.65;
+    animation: starsMove 30s linear infinite;
 }
-.letter-M {
-  left: 0.2em;
+
+@keyframes starsMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-350px); }
 }
-.letter-N {
-  right: 0.2em;
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
 }
+
+.logo {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade80;
+}
+
+/* HERO */
+
+.hero {
+    flex: 1;
+    min-height: 650px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-content {
+    position: absolute;
+    top: 12%;
+    left: 0;
+    z-index: 5;
+    max-width: 430px;
+}
+
+.eyebrow {
+    color: var(--secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.hero-content h1 {
+    margin-top: 18px;
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+    display: block;
+    background: linear-gradient(90deg, #a5b4fc, #67e8f9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-content p {
+    max-width: 350px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* COSMIC SYSTEM */
+
+.cosmos {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -42%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .moon {
-  background-color: #f5f5f5;
-  height: 8em;
-  width: 8em;
-  border-radius: 50%;
-  position: absolute;
-  margin: auto;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  box-shadow: 0 0 0 0.6em rgba(255, 255, 255, 0.05),
-    0 0 0 1.2em rgba(255, 255, 255, 0.05), 0 0 0 1.8em rgba(255, 255, 255, 0.05);
+    width: 165px;
+    height: 165px;
+    position: relative;
+    z-index: 3;
+    border-radius: 50%;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 30% 25%, #fff 0%, #e9e9f3 28%, #a7afc8 65%, #5c6684 100%);
+    box-shadow:
+        0 0 25px rgba(226, 232, 255, 0.6),
+        0 0 70px rgba(165, 180, 252, 0.3),
+        0 0 130px rgba(103, 232, 249, 0.12);
+    animation: moonFloat 5s ease-in-out infinite;
 }
-.moon:after {
-  position: absolute;
-  content: "";
-  background-color: #e6e6e6;
-  height: 0.9em;
-  width: 0.9em;
-  border-radius: 50%;
-  top: 3.75em;
-  left: 1.25em;
-  box-shadow: 0.9em -2.1em 0 0.2em #e6e6e6, 1.5em -0.3em 0 -0.06em #e6e6e6;
+
+.moon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 65% 25%, rgba(70, 78, 110, 0.25) 0 9%, transparent 10%),
+        radial-gradient(circle at 28% 65%, rgba(70, 78, 110, 0.2) 0 13%, transparent 14%),
+        radial-gradient(circle at 75% 75%, rgba(70, 78, 110, 0.2) 0 8%, transparent 9%);
+    border-radius: inherit;
 }
+
+.moon-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(75, 85, 115, 0.2);
+    box-shadow: inset 3px 3px 7px rgba(35, 42, 65, 0.25);
+}
+
+.crater-one {
+    width: 32px;
+    height: 32px;
+    top: 35px;
+    left: 35px;
+}
+
+.crater-two {
+    width: 20px;
+    height: 20px;
+    top: 100px;
+    left: 100px;
+}
+
+.crater-three {
+    width: 14px;
+    height: 14px;
+    top: 75px;
+    left: 65px;
+}
+
+.moon-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(120deg, transparent 45%, rgba(255,255,255,0.25));
+}
+
+/* ORBITS */
+
 .orbit {
-  height: 18.75em;
-  width: 18.75em;
-  border-radius: 50%;
-  position: absolute;
-  left: -5.2em;
-  bottom: -5.2em;
-  animation: spin 8s infinite linear;
-}
-@keyframes spin {
-  100% {
-    transform: rotate(360deg);
-  }
-}
-.orbit p {
-  position: absolute;
-  font-size: 3.5em;
-  top: 0.25em;
-  left: 0.25em;
-}
-@media screen and (min-width: 700px) {
-  .container {
-    font-size: 20px;
-  }
-}
-html,
-body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+    position: absolute;
+    border: 1px solid rgba(165, 180, 252, 0.17);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    animation: orbitSpin linear infinite;
 }
 
-.content-wrapper {
-  flex: 1;
-  /* This makes the content wrapper take up available space */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* Center the cards horizontally */
-  justify-content: center;
-  /* Center the cards vertically */
+.orbit-outer {
+    width: 480px;
+    height: 480px;
+    animation-duration: 28s;
 }
 
-.card {
-  margin: 20px;
+.orbit-middle {
+    width: 370px;
+    height: 370px;
+    animation-duration: 20s;
+    animation-direction: reverse;
+    border-color: rgba(103, 232, 249, 0.2);
 }
 
-footer {
-  /* background-color: #00ffe1; */
-  text-align: center;
-  color: #fa0404be;
-  height: 20px;
-  margin: 0 20px;
-  padding-top: 20px;
-  font-size: 25px;
+.orbit-inner {
+    width: 260px;
+    height: 260px;
+    animation-duration: 13s;
+}
+
+@keyframes orbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* PLANETS */
+
+.planet {
+    position: absolute;
+    top: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.planet-one {
+    background: #67e8f9;
+    box-shadow: 0 0 20px #67e8f9;
+}
+
+.planet-two {
+    background: #a5b4fc;
+    box-shadow: 0 0 20px #a5b4fc;
+    width: 11px;
+    height: 11px;
+}
+
+.planet-three {
+    background: #f9a8d4;
+    box-shadow: 0 0 18px #f9a8d4;
+    width: 9px;
+    height: 9px;
+}
+
+/* MOON LABEL */
+
+.moon-label {
+    position: absolute;
+    left: calc(50% + 110px);
+    top: calc(50% + 20px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.label-line {
+    height: 1px;
+    width: 35px;
+    background: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary);
+}
+
+@keyframes moonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* SIDE TEXT */
+
+.side-text {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    writing-mode: vertical-rl;
+    color: rgba(148, 163, 184, 0.5);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .page {
+        padding: 24px 5%;
+    }
+
+    .hero {
+        min-height: 750px;
+        align-items: flex-end;
+    }
+
+    .hero-content {
+        top: 7%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        margin: auto;
+    }
+
+    .hero-content p {
+        margin: 15px auto 0;
+    }
+
+    .cosmos {
+        top: 64%;
+        transform: translate(-50%, -50%) scale(0.72);
+    }
+
+    .side-text {
+        display: none;
+    }
+
+    .footer {
+        font-size: 8px;
+        letter-spacing: 1px;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .cosmos {
+        transform: translate(-50%, -50%) scale(0.58);
+    }
+
+    .status {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
