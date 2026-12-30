@@ -15,7 +15,7 @@
     "express-session": "^1.19.0",
     "hbs": "^4.4.0",
     "mysql": "^2.15.0",
-    "nodemon": "^3.1.14",
+    "nodemon": "^3.1.15",
     "passport": "^0.6.0",
     "passport-local": "^1.0.0",
     "xmlhttprequest": "^1.8.0"
